@@ -1,3 +1,7 @@
+# Metals Terminal — acceso para ChatGPT
+
+La lectura del HTML no obtiene cotizaciones. Protocolo de lectura bajo demanda, cifrado, sin cron ni nueva suscripción: [docs/CHAT_ACCESS.md](docs/CHAT_ACCESS.md). La guía pública es [chat-access.html](https://cgam-coder.github.io/metals-terminal/chat-access.html).
+
 # Metals Terminal V5.1 — expectativas, crédito, actividad y técnica
 
 ## V5.1 · sincronización visual de cotizaciones (27/11/2026)

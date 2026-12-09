@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'chat-access.html'
       - 'theme.css'
       - 'quality.js'
       - 'explanations.js'
@@ -41,6 +42,7 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html _site/index.html
+          cp chat-access.html _site/chat-access.html
           cp theme.css _site/theme.css
           cp quality.js _site/quality.js
           cp explanations.js _site/explanations.js
@@ -84,7 +86,7 @@ jobs:
           test "$base" = "https://cgam-coder.github.io/metals-terminal"
           for attempt in 1 2 3 4 5 6; do
             ok=1
-            for file in index.html fundamentals.js quality.js explanations.js; do
+            for file in index.html fundamentals.js quality.js explanations.js chat-access.html; do
               if ! curl -fsSL --max-time 15 --retry 1 -H 'Cache-Control: no-cache' "$base/$file?verify=$GITHUB_SHA-$attempt" -o "/tmp/pages-$file" || ! cmp -s "_site/$file" "/tmp/pages-$file"; then
                 echo "Pendiente de propagación: $file (intento $attempt)"
                 ok=0

@@ -1,0 +1,35 @@
+name: Leer Metals Terminal para ChatGPT (cifrado)
+on:
+  push:
+    branches: ['chat/read']
+    paths: ['chat-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: metals-chat-reader
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: request
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: terminal
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar navegador aislado
+        working-directory: terminal
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.58.2
+          npx playwright install chromium
+      - name: Leer versión pública y cifrar resultado
+        working-directory: terminal
+        run: node scripts/chat-read.mjs ../request/chat-request.json
